@@ -95,3 +95,19 @@ Para obtener el tipo de cambio en tiempo real al visualizar la información del 
 - **Endpoint**: `https://open.er-api.com/v6/latest/EUR`
 - **Mecanismo**: Mediante `java.net.http.HttpClient` se realiza una petición GET asíncrona/síncrona con *timeout* de 5 segundos. El objeto JSON recibido se procesa con `Jackson` (`ObjectMapper`) para extraer la propiedad `rates.USD`.
 - **Respaldo (Fallback)**: En caso de falta de conectividad o fallo en la API, se aplica un valor por defecto (1.08) garantizando la estabilidad de la App.
+
+## Manual de Uso de la Aplicación (v3.0.0)
+
+1. **Listado y Consulta de Pedidos**:
+   - Al iniciar la aplicación, el panel izquierdo (**Available Orders**) muestra todos los IDs de pedidos disponibles.
+   - Puedes hacer clic directamente sobre cualquier ID de la lista o escribirlo en el campo **Order ID** y pulsar **Search** para visualizar su desglose de artículos y totales en EUR (€) y USD ($).
+
+2. **Creación de un Nuevo Pedido**:
+   - Pulsa el botón **Create Order** para abrir el formulario de alta.
+   - Introduce un **Order ID** único (si el ID ya existe, la aplicación mostrará un aviso y impedirá duplicados).
+   - Añade uno o varios artículos rellenando nombre, cantidad, precio unitario y descuento, pulsando **Add Article** por cada uno.
+   - Pulsa **Save Order** para guardar el pedido en memoria y sobrescribir el fichero `orders.json`.
+
+3. **Borrado de un Pedido**:
+   - Selecciona un pedido de la lista lateral o búscalo por su ID y pulsa **Delete Order**.
+   - Confirma la operación en el cuadro de diálogo. El pedido se eliminará de memoria y se actualizará `orders.json` de forma persistente.
